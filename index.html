@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeedType - Typing Speed Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-keyboard"></i>
+                <h1>SpeedType</h1>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-label">WPM</span>
+                    <span class="stat-value" id="wpm">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Accuracy</span>
+                    <span class="stat-value" id="accuracy">100%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Time</span>
+                    <span class="stat-value" id="timer">60s</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Test Configuration -->
+            <div class="test-config" id="testConfig">
+                <div class="config-section">
+                    <h3>Test Duration</h3>
+                    <div class="time-options">
+                        <button class="time-btn active" data-time="15">15s</button>
+                        <button class="time-btn" data-time="30">30s</button>
+                        <button class="time-btn" data-time="60">60s</button>
+                        <button class="time-btn" data-time="120">2m</button>
+                    </div>
+                </div>
+                <div class="config-section">
+                    <h3>Difficulty</h3>
+                    <div class="difficulty-options">
+                        <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+                        <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                        <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                    </div>
+                </div>
+                <button class="start-btn" id="startBtn">
+                    <i class="fas fa-play"></i>
+                    Start Test
+                </button>
+            </div>
+
+            <!-- Typing Test Area -->
+            <div class="typing-area" id="typingArea" style="display: none;">
+                <div class="text-display" id="textDisplay">
+                    <span class="word" data-word="0">Loading...</span>
+                </div>
+                <div class="input-area">
+                    <input type="text" id="typingInput" placeholder="Start typing..." autocomplete="off" spellcheck="false">
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="results" id="results" style="display: none;">
+                <div class="results-header">
+                    <h2>Test Complete!</h2>
+                    <button class="restart-btn" id="restartBtn">
+                        <i class="fas fa-redo"></i>
+                        Try Again
+                    </button>
+                </div>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="result-content">
+                            <span class="result-value" id="finalWpm">0</span>
+                            <span class="result-label">Words Per Minute</span>
+                        </div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="result-content">
+                            <span class="result-value" id="finalAccuracy">100%</span>
+                            <span class="result-label">Accuracy</span>
+                        </div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-keyboard"></i>
+                        </div>
+                        <div class="result-content">
+                            <span class="result-value" id="finalKeystrokes">0</span>
+                            <span class="result-label">Keystrokes</span>
+                        </div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="result-content">
+                            <span class="result-value" id="finalTime">0s</span>
+                            <span class="result-label">Time</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="detailed-stats">
+                    <h3>Detailed Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-row">
+                            <span>Correct Characters:</span>
+                            <span id="correctChars">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Incorrect Characters:</span>
+                            <span id="incorrectChars">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Characters Per Minute:</span>
+                            <span id="cpm">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Words Completed:</span>
+                            <span id="wordsCompleted">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 SpeedType. Built with ❤️ for typing enthusiasts.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
